@@ -113,14 +113,16 @@ Scam Drill does not protect a phone, detect scams or block calls. It is practice
 ### The system
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph people["People"]
+    direction LR
     child(["Adult child, browser"])
     parent(["Parent, phone"])
     judge(["Judge, phone"])
   end
 
   subgraph twilio["Twilio"]
+    direction LR
     voice["Twilio Voice: Calls API, async AMD, Gather"]
     cr["ConversationRelay: speech to text, text to speech"]
   end
