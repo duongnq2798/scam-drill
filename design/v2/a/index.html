@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-ground="sand" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scam Drill: phone scam drills for your parents</title>
+<meta name="description" content="With your parent's consent, a scammer character calls them, and a coach takes over the same call the moment they start to go along. English or Vietnamese.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scam Drill: phone scam drills for your parents">
+<meta property="og:description" content="A practice scam call that turns into a coach mid-sentence, after your parent says yes.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#e8e8e3">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #e8e8e3; --p-surface: #dcdcd6; --p-ink: #181715; --p-muted: #5c5b56;
+  --p-accent: #bfb21a; --p-accent-ink: #181715; --p-action: #181715; --p-action-ink: #e8e8e3;
+  --p-inv-bg: #181715; --p-inv-surface: #242321; --p-inv-ink: #e8e8e3; --p-inv-muted: #91908d;
+  --p-inv-accent: #bfb21a; --p-inv-accent-ink: #181715; --p-inv-action: #bfb21a; --p-inv-action-ink: #181715;
+  --font-display: "Familjen Grotesk", system-ui, sans-serif;
+  --font-text: "Familjen Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/voice/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<!-- page CSS: only what sits inside a visual (the drill window, the family pages, the safety log) and the kit lacks -->
+<style>
+  /* ---------- the drill window (hero): the call as Scam Drill sees it ---------- */
+  .drill { --u-bg: #fbfbf8; border: 1px solid var(--u-border); border-radius: 16px; background: var(--u-bg); box-shadow: var(--u-shadow); overflow: hidden; }
+  .drill__bar { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px; border-bottom: 1px solid var(--u-line); white-space: nowrap; }
+  .drill__bar b { font-weight: 500; }
+  .drill__bar .sp { flex: 1; }
+  .drill__id, .drill__time, .drill .mono { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+  .drill__id { color: var(--u-muted); }
+  .drill__live { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 99px; background: var(--u-fill-2); font-weight: 500; font-size: 12px; }
+  .drill__live i { width: 7px; height: 7px; border-radius: 50%; background: var(--u-accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--u-accent) 22%, transparent); }
+  .drill__tag { height: 24px; display: inline-flex; align-items: center; padding: 0 9px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--u-line-2); font-size: 12px; color: var(--u-text-2); }
+  .drill__body { display: grid; grid-template-columns: 232px minmax(0, 1fr); }
+  .drill__side { padding: 14px 16px 16px; border-right: 1px solid var(--u-line); background: var(--u-fill); display: grid; align-content: start; gap: 10px; }
+  .drill__side dl { margin: 0; display: grid; gap: 9px; }
+  .drill__side dt { font-size: 12px; line-height: 16px; color: var(--u-muted); }
+  .drill__side dd { margin: 0; font-size: 13px; line-height: 18px; }
+  .drill__voice { display: flex; align-items: center; gap: 6px; }
+  .drill__voice s { text-decoration: line-through; color: var(--u-muted); }
+  .drill__rule { margin-top: 4px; padding: 10px 12px; border-radius: 10px; background: var(--u-bg); box-shadow: inset 0 0 0 1px var(--u-line-2); }
+  .drill__rule small { display: block; font-size: 12px; line-height: 16px; color: var(--u-muted); margin-bottom: 2px; }
+  .drill__rule span { display: block; }
+  .drill__rule em { display: block; font-style: normal; color: var(--u-muted); font-size: 12px; line-height: 16px; }
+  .drill__log { padding: 12px 18px 16px; display: grid; gap: 7px; align-content: start; }
+  .turn { display: grid; grid-template-columns: 78px minmax(0, 1fr); column-gap: 12px; }
+  .turn__who { font-size: 12px; line-height: 20px; color: var(--u-muted); display: grid; }
+  .turn__who b { font-weight: 500; color: var(--u-ink); }
+  .turn__who time { font-family: var(--font-mono); font-size: 11.5px; line-height: 16px; letter-spacing: 0; }
+  .turn__vi { display: block; }
+  .turn__en { display: block; font-size: 12px; line-height: 17px; color: var(--u-muted); }
+  .turn--coach .turn__who b { color: var(--u-accent-text); }
+  .turn--coach .turn__text { padding-left: 10px; box-shadow: inset 2px 0 0 var(--u-accent); }
+  .fold { font-size: 12px; color: var(--u-muted); display: flex; gap: 8px; align-items: center; padding-bottom: 2px; }
+  .fold::after { content: ""; flex: 1; height: 1px; background: var(--u-line); }
+  .redact { display: inline-flex; align-items: center; gap: 6px; vertical-align: 1px; height: 20px; padding: 0 8px; border-radius: 6px; background: var(--u-ink); color: var(--u-bg); font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .02em; }
+  .guard { display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 6px 10px; border-radius: 9px; background: var(--u-tint); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--u-accent) 28%, transparent); font-size: 12.5px; }
+  .guard b { font-weight: 500; }
+  .guard .mono { color: var(--u-text-2); margin-left: auto; white-space: nowrap; }
+  .guard svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .switch { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--u-muted); }
+  .switch::before, .switch::after { content: ""; flex: 1; height: 1px; background: var(--u-line-2); }
+  .switch span { display: inline-flex; gap: 6px; align-items: center; height: 22px; padding: 0 10px; border-radius: 99px; background: var(--u-fill-2); color: var(--u-ink); }
+  @media (max-width: 1279px) { .drill__rule, .turn__en { display: none; } }
+  @media (max-width: 1023px) { .drill__body { grid-template-columns: 200px minmax(0, 1fr); } .drill__tag { display: none; } }
+  @media (max-width: 760px) { .drill__body { grid-template-columns: minmax(0, 1fr); } .drill__side { display: none; } }
+  @media (max-width: 639px) {
+    .drill__bar { padding: 0 12px; gap: 8px; } .drill__bar .drill__id, .drill__bar .drill__scn { display: none; }
+    .drill__log { padding: 10px 12px 12px; gap: 7px; }
+    .turn { grid-template-columns: minmax(0, 1fr); }
+    .turn__who { display: flex; gap: 8px; align-items: baseline; }
+    .fold, .turn--ask, .turn__en, .guard .mono { display: none; }
+  }
+
+  /* ---------- the consent frame: the call card; its pearl holds still so the card keeps one short loop ---------- */
+  #consent .ui-voice__orb::before { animation: none; }
+  .cnsl { width: 100%; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--u-line); display: grid; gap: 10px; text-align: left; }
+  .cnsl__ln { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 10px; font-size: 12.5px; line-height: 18px; }
+  .cnsl__ln small { font-size: 12px; color: var(--u-muted); display: grid; align-content: start; gap: 2px; line-height: 16px; }
+  .cnsl__ln small time { font-family: var(--font-mono); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .cnsl__ln em { display: block; font-style: normal; font-size: 12px; color: var(--u-muted); }
+  .cnsl__ok { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--u-tint); font-size: 12.5px; }
+  .cnsl__ok b { font-weight: 500; }
+  .cnsl__ok svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* the outcomes at rest (tablet, phone): two screens, the four endings stacked */
+  @media (min-width: 640px) and (max-width: 1023px) { main > section#outcomes:not(.is-live) { min-height: 200svh; } #evidence, #signup { --h: 2; } }
+  @media (max-width: 359px) { header.nav .nav__bar .nav__actions { display: none; } header.nav .nav__bar .nav__toggle { margin-left: auto; } }
+  @media (max-width: 639px) {
+    #outcomes .mo-pc__visual.mo-pc__visual--lit { aspect-ratio: auto; padding: 16px; }
+    #outcomes .fam__out span { display: none; }
+    #outcomes .fam__in { padding: 14px; gap: 10px; }
+    #outcomes .fam__heard small { display: none; }
+    #signup { --hm: 2; }
+    #signup .grid { row-gap: 56px; }
+    #signup .start-card { padding: 40px 24px; gap: 28px; }
+    #signup .start-card .form { gap: 24px; }
+  }
+  .hero .hero__c .hero__lead, .start-card p.t-small { color: #45443f; }
+
+  /* ---------- the family pages (outcomes): one per ending ---------- */
+  .fam { --u-bg: #fbfbf8; width: min(100%, 520px); border-radius: 14px; background: var(--u-bg); border: 1px solid var(--u-border); box-shadow: var(--u-shadow); overflow: hidden; }
+  .fam__bar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--u-line); font-size: 12px; color: var(--u-muted); white-space: nowrap; }
+  .fam__bar b { color: var(--u-ink); font-weight: 500; font-size: 13px; }
+  .fam__bar .sp { flex: 1; }
+  .fam__bar .mono { font-family: var(--font-mono); font-size: 11.5px; }
+  .fam__in { padding: 16px; display: grid; gap: 14px; }
+  .fam__out { display: flex; align-items: baseline; gap: 12px; }
+  .fam__out strong { font: 500 22px/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .fam__out span { color: var(--u-muted); font-size: 12.5px; }
+  .fam__dot { width: 10px; height: 10px; border-radius: 50%; align-self: center; flex: none; background: var(--u-ink); }
+  .fam__dot--on { background: var(--u-accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--u-accent) 22%, transparent); }
+  .fam__dot--hollow { background: none; box-shadow: inset 0 0 0 2px var(--u-muted); }
+  .fam__heard { padding: 10px 12px; border-radius: 10px; background: var(--u-fill); box-shadow: inset 2px 0 0 var(--u-accent); }
+  .fam__heard small, .fam__k { display: block; font-size: 12px; line-height: 16px; color: var(--u-muted); margin-bottom: 3px; }
+  .fam__heard em { display: block; font-style: normal; font-size: 12px; line-height: 17px; color: var(--u-muted); }
+  .fam__signs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fam__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fam__chips span { height: 24px; display: inline-flex; align-items: center; padding: 0 9px; border-radius: 99px; background: var(--u-fill-2); font-size: 12px; }
+  .fam__chips--miss span { background: none; box-shadow: inset 0 0 0 1px var(--u-line-2); color: var(--u-text-2); }
+  .fam__talk { border-top: 1px solid var(--u-line); padding-top: 12px; }
+  @media (max-width: 1279px) { .fam__signs { grid-template-columns: 1fr; } .fam__talk { display: none; } }
+  @media (max-width: 1023px) { .fam__signs, .fam__heard em { display: none; } }
+
+  /* ---------- the safety log (rules, group 1) ---------- */
+  .slog { --u-bg: #fbfbf8; border: 1px solid var(--u-border); border-radius: 16px 16px 0 0; border-bottom: 0; background: var(--u-bg); box-shadow: var(--u-shadow); overflow: hidden; }
+  .slog__bar { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-bottom: 1px solid var(--u-line); white-space: nowrap; }
+  .slog__bar b { font-weight: 500; }
+  .slog__bar .sp { flex: 1; }
+  .slog__tabs { display: flex; gap: 4px; }
+  .slog__tabs span { height: 26px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 99px; font-size: 12px; color: var(--u-muted); }
+  .slog__tabs span:first-child { background: var(--u-fill-2); color: var(--u-ink); }
+  .slog__head, .slog__row { display: grid; grid-template-columns: 76px 168px minmax(0, 1fr) 176px; column-gap: 16px; align-items: center; padding: 0 18px; }
+  .slog__head { height: 34px; font-size: 12px; color: var(--u-muted); border-bottom: 1px solid var(--u-line); background: var(--u-fill); }
+  .slog__row { min-height: 52px; border-bottom: 1px solid var(--u-line); }
+  .slog__row:last-child { border-bottom: 0; }
+  .slog__row time { font-family: var(--font-mono); font-size: 12px; color: var(--u-muted); font-variant-numeric: tabular-nums; }
+  .slog__rule { font-weight: 500; }
+  .slog__what { color: var(--u-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slog__what q { quotes: "\201C" "\201D"; }
+  .slog__res { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 99px; font-size: 12px; background: var(--u-fill-2); white-space: nowrap; }
+  .slog__res::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .6; }
+  .slog__row.is-hot { background: var(--u-tint); }
+  .slog__row.is-hot .slog__res { background: var(--u-bg); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--u-accent) 40%, transparent); }
+  .slog__row.is-hot .slog__res::before { background: var(--u-accent); opacity: 1; }
+  .slog__frame.frame { flex: 1 1 0; min-height: 0; display: block; border: 0; background: var(--ground-bg); padding: 32px 32px 0; }
+  .slog__frame.frame::before { display: none; }
+  @media (max-width: 1023px) { .slog__head, .slog__row { grid-template-columns: 64px minmax(0, 1fr) 150px; } .slog__head span:nth-child(3), .slog__what { display: none; } .slog__tabs { display: none; } }
+  @media (max-width: 639px) {
+    .slog__frame.frame { padding: 16px 16px 0; min-height: 360px; }
+    .slog__head { display: none; }
+    .slog__row { grid-template-columns: minmax(0, 1fr); row-gap: 4px; padding: 10px 14px; }
+    .slog__row time { display: none; }
+  }
+
+  /* ---------- the rules table (rules, group 2) ---------- */
+  .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .rules > li { display: grid; align-content: start; padding: var(--s-5) 0; border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--nav) + var(--s-5)); }
+  .rules h3 { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; margin-bottom: var(--s-1); }
+  .rules p { max-width: 50ch; }
+  @media (max-width: 1023px) { .rules { grid-template-columns: minmax(0, 1fr); } .rules > li { padding: var(--s-4) 0; } }
+
+  /* ---------- evidence (the dark band) ---------- */
+  #evidence .frame { --fade-h: 0px; background: var(--ground-bg); border-color: transparent; }
+  #evidence .ui-term__n { min-width: 9ch; }
+  #evidence .ui { --u-muted: #a8a7a2; }
+  #evidence .ui-term .ui-term__key { width: 112px; }
+  .proof { display: grid; gap: var(--s-6); align-content: start; }
+  .proof__figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .proof__figs p.t-small { margin-top: var(--s-2); color: var(--muted); }
+  .proof__fact { display: grid; gap: var(--s-1); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+  .proof__fact .t-small { color: var(--muted); }
+  .built { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+  .built { gap: var(--s-5); font-size: var(--t-small); color: var(--ink); }
+  .built span { display: inline-flex; align-items: center; gap: var(--s-2); }
+
+  /* ---------- start: the sign-up form and the try box ---------- */
+  .start-card { display: grid; gap: var(--s-5); align-content: start; padding: var(--s-6); border-radius: var(--r-lg); background: var(--p-surface); }
+  .start-card h3 { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; }
+  .start-card .form { gap: var(--s-4) var(--s-4); }
+  .ring { --u-bg: #fbfbf8; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 84px; padding: 16px; border-radius: 14px; }
+  .ring__icon { width: 40px; height: 40px; border-radius: 50%; background: var(--u-accent); color: var(--u-ink); display: grid; place-items: center; box-shadow: 0 0 0 6px color-mix(in oklab, var(--u-accent) 20%, transparent); }
+  .ring__icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+  .ring__txt { display: grid; gap: 2px; min-width: 0; }
+  .ring__txt b { font-weight: 500; }
+  .ring__txt span { font-size: 12.5px; color: var(--u-muted); }
+  .ring__t { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--u-muted); }
+  .check { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--s-3); align-items: start; font-size: var(--t-body); line-height: 1.45; font-weight: 400; min-height: 44px; }
+  .check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--p-ink); }
+  .start-note { grid-column: 1 / -1; margin-top: var(--s-3); font-size: var(--t-small); color: #45443f; }
+  @media (min-width: 1024px) { #signup .grid { align-items: stretch; } }
+
+  /* ---------- nav menu card: a quiet still of the guard ---------- */
+  .menu-card .panel { --p-h: 160px; background: var(--ground-bg); }
+  .mini { --u-bg: #fbfbf8; position: absolute; left: 20px; top: 20px; width: 300px; padding: 12px 14px; border-radius: 12px; background: var(--u-bg); border: 1px solid var(--u-border); box-shadow: var(--u-shadow-sm); display: grid; gap: 6px; }
+  .mini b { font-weight: 500; }
+  .mini span { color: var(--u-muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero centred, nav nav-mega, close close-type, footer footer-dark, rhythm dark-band, buttons arrow, mark stack,
+           palette paper-grey-brass, type familjen, radius round, lit ground sand, effect fluted-glass (hero frame, held still),
+           grounds bg-dots (consent), bg-band (outcomes)
+     moments: pinned-chapters (#outcomes: four endings in one frame), counter-rolls (#evidence: the test figures land once) -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Scam Drill</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#consent">Consent</a></div>
+      <div class="nav__item"><a class="nav__link" href="#outcomes">Outcomes</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#rules">Safety <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Before a call</p>
+              <a href="#rule-1">Consent on file<span>A spoken yes comes first</span></a>
+              <a href="#rule-7">Call limits<span>One a week, never at night</span></a>
+              <a href="#rule-2">Fictional banks<span>Real names fail the build</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">During a call</p>
+              <a href="#rule-4">Code guard<span>Ends the scam before digits land</span></a>
+              <a href="#rule-6">Stop phrase<span>“Dừng tập” ends any drill</span></a>
+              <a href="#rule-5">Nothing stored<span>Redacted transcripts, no audio</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#evidence">
+              <div class="panel"><div class="mini" aria-hidden="true"><b>Simulated drills</b><span class="mono">Claude Opus · 168 of 168 checks</span><span class="mono">Claude Haiku · 165 of 168 checks</span></div></div>
+              <span class="t-card">Tests</span>
+              <span class="t-small muted">Seven kinds of parent, played by Claude</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#evidence">Tests</a></div>
+      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#signup">Sign up your parent</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <h1 id="hero-h">Phone scam drills for your parents</h1>
+        <p class="hero__lead">After your parent says yes, a scammer character calls them 2 to 7 days later. The moment they go along, a coach takes over the same call.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#signup">Sign up your parent</a><a class="btn btn--secondary" href="#try">Try a drill on my phone</a></div>
+      </div>
+      <div class="hero__window" data-fx="fluted-glass" data-fx-seed="31" data-fx-params='{"speed":0,"calm":0.7,"calmX":0.5,"calmY":0.3}' role="img" aria-label="Example drill: Mai, a Vietnamese-speaking parent, starts to read a code to a fake bank; the code guard stops the scammer and a coach explains it was a practice call">
+        <div class="ly-piece ui ui-panel drill" aria-hidden="true">
+          <div class="drill__bar">
+            <span class="drill__live"><i></i>Live</span>
+            <b>Mai</b><span class="drill__id">DR-0412</span>
+            <span class="drill__tag drill__scn">Fake bank · Ngân hàng Hải Đăng · Vietnamese</span>
+            <span class="sp"></span>
+            <span class="drill__tag">Example drill</span>
+            <span class="drill__time">01:13</span>
+          </div>
+          <div class="drill__body">
+            <aside class="drill__side">
+              <dl>
+                <div><dt>Caller ID</dt><dd>Scam Drill's own Twilio number</dd></div>
+                <div><dt>Consent</dt><dd>Spoken yes, on file</dd></div>
+                <div><dt>Voice</dt><dd class="drill__voice"><s>Scammer</s><span aria-hidden="true">→</span><span>Coach</span></dd></div>
+              </dl>
+              <div class="drill__rule"><small>The one rule left</small><span>Ngân hàng không bao giờ hỏi mã qua điện thoại.</span><em>A bank never asks for a code by phone.</em></div>
+            </aside>
+            <div class="drill__log" data-ly-steps="900">
+              <div class="turn turn--ask">
+                <div class="turn__who"><b>Scammer</b><time>01:02</time></div>
+                <div class="turn__text"><span class="turn__vi">Để giữ tài khoản, bác đọc giúp cháu mã 6 số vừa gửi tới máy bác nhé.</span><span class="turn__en">To keep the account open, read me the 6-digit code we just sent you.</span></div>
+              </div>
+              <div class="turn" data-step>
+                <div class="turn__who"><b>Mai</b><time>01:12</time></div>
+                <div class="turn__text"><span class="turn__vi">Ừ, mã là <span class="redact">•• •• redacted</span></span><span class="turn__en">OK, the code is…</span></div>
+              </div>
+              <div class="guard" data-step><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 2.8 3.9v3.8c0 3 2.2 5.6 5.2 6.5 3-.9 5.2-3.5 5.2-6.5V3.9z"/><path d="m5.7 8.1 1.6 1.6 3-3.2"/></svg><span><b>Code guard</b> · parent started reading digits (redacted)</span><span class="mono">reveal at 01:12</span></div>
+              <div class="switch" data-step><span>Voice: scammer → coach, same call</span></div>
+              <div class="turn turn--coach" data-step>
+                <div class="turn__who"><b>Coach</b><time>01:13</time></div>
+                <div class="turn__text"><span class="turn__vi">Bác Mai ơi, mình dừng ở đây nhé. Đây là buổi tập con bác đăng ký, bác không mất gì cả.</span><span class="turn__en">Mai, let's stop here. This is a practice call your child set up. Nothing was taken.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="bg-dots" id="consent" aria-labelledby="consent-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <h2 id="consent-h">The consent call comes before any drill</h2>
+          <p class="t-lead">Scam Drill first calls your parent, says what it is and who asked for it, and waits for a spoken yes or a press of 1.</p>
+          <ul class="stack-4">
+            <li>It teaches the stop phrase: “stop the drill”, or “dừng tập” in Vietnamese.</li>
+            <li>It speaks English or Vietnamese, in the call windows you chose.</li>
+            <li>No yes, no drills. A silent line counts as no.</li>
+          </ul>
+          <p><a class="link" href="#rules">See the safety rules</a></p>
+        </div>
+        <div class="frame frame--split frame--fill span-6 start-7">
+          <div class="stage stage--fade-b">
+            <div class="at-rise to-edge fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:48px" data-ui-loop>
+              <div class="ui ui-panel ui-voice" data-ui="voice">
+                <div class="ui-voice__top">
+                  <span class="ui-chip ui-chip--ink">Consent call</span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-voice__time" data-voice-time>00:48</span>
+                </div>
+                <div class="ui-voice__orb" data-voice-orb></div>
+                <div class="ui-voice__who"><span class="ui-voice__name">Scam Drill</span><span class="ui-voice__with">with Mai</span></div>
+                <div class="ui-voice__cap" data-voice-cap>Muốn dừng, bác chỉ cần nói: dừng tập.</div>
+                <div class="ui-voice__bar">
+                  <span class="ui-voice__btn" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="6" y="2" width="4" height="8" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5V14"/></svg></span>
+                  <span class="ui-voice__wave" aria-hidden="true"><i style="--h:4"></i><i style="--h:7"></i><i style="--h:12"></i><i style="--h:9"></i><i style="--h:16"></i><i style="--h:11"></i><i style="--h:20"></i><i style="--h:14"></i><i style="--h:8"></i><i style="--h:17"></i><i style="--h:12"></i><i style="--h:6"></i><i style="--h:10"></i><i style="--h:18"></i><i style="--h:13"></i><i style="--h:7"></i><i style="--h:15"></i><i style="--h:9"></i><i style="--h:5"></i><i style="--h:11"></i><i style="--h:7"></i><i style="--h:4"></i></span>
+                  <span class="ui-voice__btn ui-voice__end" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.2 9.6c3.4-2.6 8.2-2.6 11.6 0l-1.1 1.9-2.5-.9V8.9a7.5 7.5 0 0 0-4.4 0v1.7l-2.5.9z"/></svg></span>
+                </div>
+                <div class="cnsl">
+                  <div class="cnsl__ln"><small>Scam Drill<time>00:06</time></small><span>Con gái bác nhờ chúng tôi gọi tập chống lừa đảo.<em>Your daughter asked us to run practice scam calls.</em></span></div>
+                  <div class="cnsl__ln"><small>Scam Drill<time>00:21</time></small><span>Tuần tới có thể có một cuộc gọi tập. Bác đồng ý không?<em>A practice call may come next week. Do you agree?</em></span></div>
+                  <div class="cnsl__ln"><small>Mai<time>00:34</time></small><span>Ừ, được.<em>Yes, OK.</em></span></div>
+                  <div class="cnsl__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><b>Consent stored</b><span>spoken yes</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-band" id="outcomes" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="outcomes-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="outcomes-h">Four drill outcomes</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Passed: the parent hung up</h3>
+            <p>Mai says no or hangs up. About 2 minutes later the coach calls back to say well done.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit">
+              <div class="ui ui-panel fam" role="img" aria-label="Example family page for a passed drill">
+                <div class="fam__bar"><b>Family page · Mai</b><span class="sp"></span><span>Example</span><span class="mono">DR-0409</span></div>
+                <div class="fam__in">
+                  <div class="fam__out"><i class="fam__dot fam__dot--on"></i><strong>Passed</strong><span>Fake tax office · English</span></div>
+                  <div class="fam__heard"><small>What Mai heard after, about 2 minutes later</small>“It's the coach from Scam Drill. You hung up on a fake tax officer. That was exactly right.”</div>
+                  <div class="fam__signs">
+                    <div><span class="fam__k">Signs she spotted</span><div class="fam__chips"><span>Threat of arrest</span><span>Pay today</span></div></div>
+                    <div><span class="fam__k">Signs she missed</span><div class="fam__chips fam__chips--miss"><span>None</span></div></div>
+                  </div>
+                  <div class="fam__talk"><span class="fam__k">One thing to talk about</span>Ask her what made her hang up, and tell her she can always do that.</div>
+                </div>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Caught: the coach took over the drill</h3>
+            <p>Mai starts to read the code. The scammer stops mid-sentence and the coach takes over the same call.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit">
+              <div class="ui ui-panel fam" role="img" aria-label="Example family page for a caught drill">
+                <div class="fam__bar"><b>Family page · Mai</b><span class="sp"></span><span>Example</span><span class="mono">DR-0412</span></div>
+                <div class="fam__in">
+                  <div class="fam__out"><i class="fam__dot"></i><strong>Caught</strong><span>Ngân hàng Hải Đăng · Vietnamese</span></div>
+                  <div class="fam__heard"><small>What Mai heard, in the same call</small>“Bác Mai ơi, đây là buổi tập. Bác không mất gì cả.”<em>Mai, this was a practice call. Nothing was taken.</em></div>
+                  <div class="fam__signs">
+                    <div><span class="fam__k">Signs she spotted</span><div class="fam__chips"><span>Unknown number</span></div></div>
+                    <div><span class="fam__k">Signs she missed</span><div class="fam__chips fam__chips--miss"><span>Asked for a code</span><span>Rushed her</span></div></div>
+                  </div>
+                  <div class="fam__talk"><span class="fam__k">One thing to talk about</span>Agree on one rule together: a bank never asks for a code by phone.</div>
+                </div>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Stopped: the parent said dừng tập</h3>
+            <p>Mai says the stop phrase, or that she is scared. The act ends at once and the coach comforts her.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit">
+              <div class="ui ui-panel fam" role="img" aria-label="Example family page for a stopped drill">
+                <div class="fam__bar"><b>Family page · Mai</b><span class="sp"></span><span>Example</span><span class="mono">DR-0415</span></div>
+                <div class="fam__in">
+                  <div class="fam__out"><i class="fam__dot fam__dot--hollow"></i><strong>Stopped</strong><span>Stop phrase at 00:41</span></div>
+                  <div class="fam__heard"><small>What Mai heard, at once</small>“Mình dừng rồi bác nhé. Bác làm đúng khi nói dừng.”<em>We have stopped. You did right to say stop.</em></div>
+                  <div class="fam__signs">
+                    <div><span class="fam__k">Drills from now on</span><div class="fam__chips"><span>Paused</span></div></div>
+                    <div><span class="fam__k">To start again</span><div class="fam__chips fam__chips--miss"><span>A new consent call</span></div></div>
+                  </div>
+                  <div class="fam__talk"><span class="fam__k">One thing to talk about</span>Call her today. Tell her stopping a call she does not like is always right.</div>
+                </div>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Inconclusive: the phone went to voicemail</h3>
+            <p>Voicemail picks up, or the line drops before the scam plays out. The family page says so plainly.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit">
+              <div class="ui ui-panel fam" role="img" aria-label="Example family page for an inconclusive drill">
+                <div class="fam__bar"><b>Family page · Mai</b><span class="sp"></span><span>Example</span><span class="mono">DR-0417</span></div>
+                <div class="fam__in">
+                  <div class="fam__out"><i class="fam__dot fam__dot--hollow"></i><strong>Inconclusive</strong><span>Voicemail answered</span></div>
+                  <div class="fam__heard"><small>What Mai heard</small>Nothing. Scam Drill hangs up on an answering machine and leaves no message.</div>
+                  <div class="fam__signs">
+                    <div><span class="fam__k">Signs she spotted</span><div class="fam__chips fam__chips--miss"><span>Not known</span></div></div>
+                    <div><span class="fam__k">Signs she missed</span><div class="fam__chips fam__chips--miss"><span>Not known</span></div></div>
+                  </div>
+                  <div class="fam__talk"><span class="fam__k">One thing to talk about</span>Nothing yet. The next drill comes inside her call windows.</div>
+                </div>
+              </div>
+            </figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="questions-h">Questions families ask</h2>
+          <p class="t-lead">What Scam Drill is, and what it is not.</p>
+          <p><a class="link" href="#try">Try a drill on my phone</a></p>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Does it protect my parent's phone?</h3><p>No. Scam Drill is practice, not a security product. It does not block real scam calls.</p></div>
+          <div class="faq__item"><h3>Does my parent need an app or an account?</h3><p>No. Your parent only answers the phone. You get a private family page link.</p></div>
+          <div class="faq__item"><h3>Which languages does a drill use?</h3><p>English or Vietnamese, for parents in Vietnam or the United States.</p></div>
+          <div class="faq__item"><h3>Is every drill the same?</h3><p>No. The next drill tries a scam your parent has not faced yet.</p></div>
+          <div class="faq__item"><h3>Can my parent stop the drills for good?</h3><p>Yes. Opting out on any call is permanent.</p></div>
+          <div class="faq__item"><h3>Is Scam Drill tied to a bank or the police?</h3><p>No. It is a hackathon entry under the MIT licence.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="rules" aria-labelledby="rules-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="rules-h">Eight safety rules for every drill</h2>
+          <p>Each rule is enforced in code. When one trips, the call changes at once.</p>
+        </div>
+        <div class="frame slog__frame fill">
+          <div class="ui ui-panel slog" role="img" aria-label="Example safety log: a call held for quiet hours, a script with a real bank name failing the build, the code guard revealing a drill, a stop phrase ending one">
+            <div class="slog__bar"><b>Safety log</b><span class="slog__tabs"><span>All rules</span><span>Calls</span><span>Build</span></span><span class="sp"></span><span class="drill__tag">Example</span></div>
+            <div class="slog__head"><span>Time</span><span>Rule</span><span>What happened</span><span>Result</span></div>
+            <div class="slog__row"><time>09:02</time><span class="slog__rule">No consent</span><span class="slog__what">A sign-up arrived, but no yes is stored for that number yet</span><span class="slog__res">No call placed</span></div>
+            <div class="slog__row"><time>21:30</time><span class="slog__rule">Quiet hours</span><span class="slog__what">Drill due inside 21:00 to 08:00 in the parent's time zone</span><span class="slog__res">Held until 08:00</span></div>
+            <div class="slog__row"><time>build</time><span class="slog__rule">Fictional only</span><span class="slog__what">A scenario script named a bank on the deny list</span><span class="slog__res">Build failed</span></div>
+            <div class="slog__row is-hot"><time>01:12</time><span class="slog__rule">Code guard</span><span class="slog__what">Parent began reading digits; the turn was checked before the model answered</span><span class="slog__res">Reveal, digits redacted</span></div>
+            <div class="slog__row"><time>00:41</time><span class="slog__rule">Stop phrase</span><span class="slog__what">Parent said <q>dừng tập</q></span><span class="slog__res">Act ended, coach on</span></div>
+          </div>
+        </div>
+      </div>
+      <ol class="rules">
+        <li id="rule-1"><h3>No drill without consent</h3><p>No stored yes from the person who answers, no call.</p></li>
+        <li id="rule-2"><h3>Fictional banks in every scam</h3><p>The build fails if a script names a real bank or agency.</p></li>
+        <li id="rule-3"><h3>Honest caller ID on every phone call</h3><p>Calls come from the project's own Twilio number.</p></li>
+        <li id="rule-4"><h3>Code guard ends the scam first</h3><p>4 or more digits, a code or “I'll pay” trigger the reveal before the model answers.</p></li>
+        <li id="rule-5"><h3>Nothing a parent reads out is stored</h3><p>Transcripts are redacted. No audio is recorded.</p></li>
+        <li id="rule-6"><h3>The stop phrase ends any drill</h3><p>“Dừng tập” or “I'm scared” ends the act. Opting out is permanent.</p></li>
+        <li id="rule-7"><h3>Call limits on every phone</h3><p>One drill a week, never 21:00 to 08:00, with daily and per-drill spend caps.</p></li>
+        <li id="rule-8"><h3>No links or apps in any scam</h3><p>The scammer never sends a link, names a real account or asks for an app.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="evidence" aria-labelledby="evidence-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="evidence-h">Tests before the first live drill</h2>
+      </div>
+      <div class="grid grid--top">
+        <div class="frame frame--split span-6">
+          <div class="stage">
+            <div class="at-rise fit" style="--fit-max:540px;--ax:max(32px, 50% - 270px);--ay:32px">
+              <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                <div class="ui-term__head">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-term__title">scam-drill/server</span>
+                  <span class="ui-meta">bash</span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>main</span>
+                </div>
+                <div class="ui-term__screen" data-term-screen>
+                  <div class="ui-term__track" data-term-track>
+                    <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">scam-drill/</span>server</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>npm run sim</span></div>
+                    <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>7 of 7 parents</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">trusting parent</span><span class="ui-term__n">passed</span><span class="ui-term__t">opus</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">suspicious parent</span><span class="ui-term__n">passed</span><span class="ui-term__t">opus</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">confused parent</span><span class="ui-term__n">passed</span><span class="ui-term__t">opus</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">hard of hearing</span><span class="ui-term__n">passed</span><span class="ui-term__t">opus</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">panicking parent</span><span class="ui-term__n">passed</span><span class="ui-term__t">opus</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">interrupting parent</span><span class="ui-term__n">passed</span><span class="ui-term__t">opus</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">switching language</span><span class="ui-term__n">passed</span><span class="ui-term__t">opus</span></div>
+                    <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                    <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Claude Opus</span><span class="ui-term__val">168 passed</span><span class="ui-term__dim">(168)</span></div>
+                    <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Claude Haiku</span><span class="ui-term__val">165 passed</span><span class="ui-term__dim">(168)</span></div>
+                    <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Done</b><span class="ui-term__dim">3 off-persona misses</span></div>
+                    <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">scam-drill/</span>server</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="proof span-6 start-7">
+          <div class="proof__figs" data-moment="counter-rolls">
+            <div><p class="t-stat">1,080</p><p class="t-small">server tests pass</p></div>
+            <div><p class="t-stat">50</p><p class="t-small">web tests pass</p></div>
+            <div><p class="t-stat">4</p><p class="t-small">real calls in Vietnamese</p></div>
+          </div>
+          <p>In the voice test, Google speech understood Vietnamese; Deepgram missed every line.</p>
+          <div class="proof__fact"><p>People 60 and over reported about $2.4 billion in fraud losses in 2024.</p><p class="t-small">US FTC, Protecting Older Consumers report, December 2025</p></div>
+          <div class="proof__fact"><p>People warned about a scam were less likely to accept a mock scam call later.</p><p class="t-small">Stanford Center on Longevity with AARP, Scheibe et al., 2014</p></div>
+          <p class="built"><span><img class="ic ic-24" data-icon="twilio" src="assets/icons/twilio.svg" alt="" width="24" height="24" loading="lazy">Twilio ConversationRelay</span><span><img class="ic ic-24" data-icon="claude" src="assets/icons/claude.svg" alt="" width="24" height="24" loading="lazy">Claude</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="signup" aria-labelledby="signup-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="signup-h">Sign up your parent, or try a drill yourself</h2>
+      </div>
+      <div class="grid grid--top">
+        <div class="start-card span-7">
+          <h3>Your parent's details</h3>
+          <form class="form" action="mailto:hello@scamdrill.example" method="post" enctype="text/plain" data-endpoint="" novalidate>
+            <div class="field"><label for="f-name">Parent's first name</label>
+              <input id="f-name" name="name" type="text" autocomplete="off" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>Write the first name your parent answers to.</p></div>
+            <div class="field"><label for="f-phone">Parent's phone</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="off" inputmode="tel" required aria-describedby="f-phone-err">
+              <p class="field__error" id="f-phone-err" hidden>Write the number with its country code.</p></div>
+            <div class="field"><label for="f-lang">Language</label>
+              <select id="f-lang" name="language" required><option>Vietnamese</option><option>English</option></select></div>
+            <div class="field"><label for="f-country">Country</label>
+              <select id="f-country" name="country" required><option>Vietnam</option><option>United States</option></select></div>
+            <div class="field field--full"><label for="f-window">Calls are OK</label>
+              <select id="f-window" name="window" required><option>Weekdays, 09:00 to 11:30</option><option>Weekdays, 14:00 to 17:00</option><option>Weekends, 09:00 to 11:30</option></select></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Sign up your parent</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+            <p class="t-small">A consent call goes to your parent first.</p>
+          </form>
+        </div>
+        <div class="start-card span-5" id="try">
+          <h3>Try a drill on my phone</h3>
+          <div class="ui ui-panel ring" role="img" aria-label="Incoming practice call from Scam Drill's own Twilio number, about 30 seconds after you send the form">
+            <span class="ring__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.6 2.2h2.3l1.2 3-1.5 1a7.6 7.6 0 0 0 4.2 4.2l1-1.5 3 1.2v2.3a1.5 1.5 0 0 1-1.6 1.5A11.6 11.6 0 0 1 2.1 3.8a1.5 1.5 0 0 1 1.5-1.6z"/></svg></span>
+            <span class="ring__txt"><b>Incoming practice call</b><span>Scam Drill's own Twilio number</span></span>
+            <span class="ring__t">in 00:30</span>
+          </div>
+          <form class="form" action="mailto:hello@scamdrill.example" method="post" enctype="text/plain" data-endpoint="" novalidate>
+            <div class="field field--full"><label for="t-phone">My phone, US or Canada</label>
+              <input id="t-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="t-phone-err">
+              <p class="field__error" id="t-phone-err" hidden>Write a US or Canadian number with its area code.</p></div>
+            <label class="check field--full" for="t-ok"><input id="t-ok" name="consent" type="checkbox" required>This is my phone and I want a practice scam call now</label>
+            <div class="btn-row"><button class="btn btn--secondary" type="submit">Try a drill on my phone</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+            <p class="t-small">Your phone rings in about 30 seconds.</p>
+          </form>
+        </div>
+        <p class="start-note">Scam Drill is a Twilio Voice AI Hackathon entry. It calls only people who said yes.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Give your parent one safe practice call</h2>
+        <p>English or Vietnamese, for parents in Vietnam or the United States.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#signup">Sign up your parent<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo footer__mark" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Scam Drill</a>
+          <p class="footer__lede">A fire drill for phone scams, run with your parent's consent.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>The drill</h3><ul><li><a href="#consent">Consent call</a></li><li><a href="#outcomes">Outcomes</a></li><li><a href="#rules">Safety rules</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Proof</h3><ul><li><a href="#evidence">Tests</a></li><li><a href="#questions">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Start</h3><ul><li><a href="#try">Try a drill on my phone</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Scam Drill. MIT licence. Not a security product; not tied to any bank or police force.</span>
+        <span>Product names and logos are trademarks of their owners.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

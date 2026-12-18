@@ -1,0 +1,44 @@
+# Scam Drill on the owner's VPS. Its own compose project, container and volume: nothing here touches Covered's app,
+# database or volume. The one shared piece is Covered's Caddy, which proxies scamdrill.77-216-230-5.sslip.io to this
+# container over Covered's network (see RUNBOOK.md). Secrets live in .env (mode 600), never in this file.
+name: scamdrill
+
+services:
+  scamdrill:
+    build:
+      context: ./src
+      args:
+        GIT_SHA: "8cfae7f"
+    image: scamdrill:8cfae7f
+    container_name: scamdrill-app
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: "8080"
+      HOST: 0.0.0.0
+      DB_PATH: /data/scamdrill.db
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      PUBLIC_BASE_URL: https://scamdrill.77-216-230-5.sslip.io
+    volumes:
+      - scamdrill_data:/data
+    expose:
+      - "8080"
+    networks:
+      - edge
+    mem_limit: 384m
+    cpus: 0.75
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+networks:
+  # Covered's compose network, where covered-caddy lives. Joining it lets Caddy reach this container by name.
+  edge:
+    name: covered_default
+    external: true
+
+volumes:
+  scamdrill_data:
