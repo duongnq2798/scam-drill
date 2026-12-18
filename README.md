@@ -12,8 +12,7 @@
 <p align="center">
   <a href="https://scamdrill.77-216-230-5.sslip.io"><b>Live site</b></a> ·
   <a href="tel:+15404260445">Call the demo line</a> ·
-  <!-- TODO: replace with the demo video link once it is published. -->
-  Demo video (coming soon) ·
+  <a href="https://youtu.be/ROClrBOvbVk"><b>Demo video</b> (2:54)</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#safety-by-design">Safety</a>
