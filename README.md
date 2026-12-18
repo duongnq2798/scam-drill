@@ -113,46 +113,21 @@ Scam Drill does not protect a phone, detect scams or block calls. It is practice
 ### The system
 
 ```mermaid
-flowchart TB
-  subgraph people["People"]
-    direction LR
-    child(["Adult child, browser"])
-    parent(["Parent, phone"])
-    judge(["Judge, phone"])
-  end
-
-  subgraph twilio["Twilio"]
-    direction LR
-    voice["Twilio Voice: Calls API, async AMD, Gather"]
-    cr["ConversationRelay: speech to text, text to speech"]
-  end
-
-  subgraph server["Scam Drill: one Node.js process"]
-    web["Web app and API"]
-    sched["Scheduler, 30 s tick"]
-    relay["Relay session, one WebSocket per call"]
-    guard["Guard and redaction, in code"]
-    eng["Engines: consent, scammer, coach"]
-    post["Post-drill: signs, memory, report"]
-    db[("SQLite")]
-  end
-
-  claude["Claude, Anthropic API"]
-
-  child -->|"1. sign-up"| web --> db
-  sched -->|"2. consent call, then 3. drill call"| voice
-  voice -->|"rings"| parent
-  judge -->|"calls in with the code"| voice
-  voice <--> cr
-  cr <-->|"text over WebSocket"| relay
-  relay --> guard --> eng
-  eng <-->|"streamed turns and tools"| claude
-  eng -->|"4. outcome, redacted transcript"| post
-  post <--> claude
+flowchart TD
+  child(["Adult child, in a browser"]) -->|"1. sign up"| web["Web app and API"]
+  web --> db[("SQLite")]
+  db --> sched["Scheduler, 30 s tick"]
+  sched -->|"2. consent call, then 3. drill call"| voice["Twilio Voice, with async AMD"]
+  judge(["Judge"]) -->|"calls in with the code"| voice
+  voice <-->|"rings"| parent(["Parent, on the phone"])
+  voice <--> cr["ConversationRelay: speech to text, text to speech"]
+  cr <-->|"text over a WebSocket"| relay["Relay session, one per call"]
+  relay --> guard["Guard: checks every parent turn in code"]
+  guard --> eng["Characters: consent, scammer, coach"]
+  eng <-->|"streamed turns and tools"| claude["Claude"]
+  eng -->|"4. outcome and redacted transcript"| post["Post-drill: signs, memory, report"]
   post --> db
-  db -->|"5. report"| web
-  web -->|"family page"| child
-  sched <--> db
+  post -->|"5. report"| fam["Private family page"]
 ```
 
 1. **Sign-up** (`/sign-up`). The adult child enters the parent's first name and phone, their own first name and relationship, where the parent lives (Vietnam or the United States, which also sets the language: Vietnamese or English), the time zone for a US parent, and the times of day calls are OK: morning 08–12, afternoon 12–17, evening 17–21, in the parent's local time. While this is a demo, sign-up needs the access code. There are no accounts: the child gets a private family page link.
